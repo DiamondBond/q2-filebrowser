@@ -25,6 +25,8 @@ The key in the QR code and the PIN are made once and kept, so a phone stays sign
 
 **The page:** a folder lists its folders, then its files, by name, date or size, with a breadcrumb back up. A press opens a folder or plays a song; **⋯** on a row offers play, show (a picture, or a text file such as a `.cue`, `.lrc` or EQ preset), download (a folder as a ZIP), rename, move and delete. **Select** picks several for a ZIP, a move or a delete. On a computer, Shift-click picks every row from the last one clicked, Ctrl- or Cmd-click picks a row without pressing Select first, Ctrl+A (Cmd+A) picks the whole folder and Escape lets them go. **Upload** sends files or a whole folder, one file at a time with its progress; on a computer, dropping files or folders on the page does the same. A name already there asks first: replace, or keep both. **Search** finds names from the folder down. Hidden files (names starting with a dot, such as the apps' folders) show only when turned on in Options.
 
+**Appearance:** In **Options**, choose **Auto** (the default) to follow your phone or computer, or pick **Light** or **Dark**. The browser remembers your choice.
+
 ## Tags
 
 The Q2's library, Now Playing and Coverflow show what a song's tags say. File Browser changes them in MP3, MP2 and AAC (ID3v2), FLAC, Ogg Vorbis, Opus, M4A and M4B, AIFF, WAV, DSF and APE files: title, artist, album, album artist, track and disc (and of how many), year, genre, composer, comment, lyrics and the cover.

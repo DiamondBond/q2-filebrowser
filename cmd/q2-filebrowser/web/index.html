@@ -5,114 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Q2 Files</title>
+<meta name="theme-color" content="#f5f5f7">
 <style>
-:root { --bg: #f4f5f7; --panel: #fff; --panel2: #eef0f3; --line: #dfe2e7; --text: #16191d; --muted: #646b75;
-  --accent: #b86e00; --accent-ink: #fff; --accent-soft: #fbecd2; --bad: #c62f3a; --good: #1f8a70; --folder: #e9a23b;
-  --shadow: 0 10px 30px rgba(10, 14, 20, .18); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1215; --panel: #171b20; --panel2: #1e242a; --line: #2a3138; --text: #e9edf1; --muted: #98a2ad;
-  --accent: #f0a73a; --accent-ink: #1d1200; --accent-soft: #3a2a12; --bad: #ff6b74; --good: #3cc49f; --folder: #f0b04f;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .5); } }
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7; --panel: #fff; --panel2: #e9e9ee; --strong: #dcdce2; --line: #dedee3; --soft: #ebebef;
+  --text: #121214; --muted: #6b6b73; --accent: #111; --accent-ink: #fff; --accent-soft: #e3e3e8; --bad: #c52d27;
+  --hover: rgb(0 0 0 / 5%); --scrim: rgb(0 0 0 / 32%); --shadow: 0 12px 40px rgb(0 0 0 / 16%);
+  --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0d; --panel: #1f1f22; --panel2: #232327; --strong: #303035; --line: #2a2a2f; --soft: #1e1e22;
+  --text: #f4f4f6; --muted: #9d9da6; --accent: #f2f2f2; --accent-ink: #000; --accent-soft: #2c2c31; --bad: #ff6b5e;
+  --hover: rgb(255 255 255 / 6%); --scrim: rgb(0 0 0 / 55%); --shadow: 0 16px 48px rgb(0 0 0 / 50%);
+}
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-text-size-adjust: 100%; }
-button, input, textarea, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
-button:disabled { opacity: .45; cursor: default; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; margin: 0; background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif; }
+button, input, textarea, select { font: inherit; color: inherit; accent-color: var(--accent); }
+button { cursor: pointer; background: none; border: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 .hidden { display: none !important; }
-main { max-width: 860px; margin: 0 auto; padding: 0 0 calc(120px + env(safe-area-inset-bottom)); }
-header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
-  border-bottom: 1px solid var(--line); }
-.top { display: flex; align-items: center; gap: 10px; }
-.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--folder); display: grid; place-items: center; flex: none; }
-.logo svg { width: 20px; height: 20px; fill: #fff; }
-h1 { font-size: 18px; margin: 0; flex: 1; min-width: 0; }
-.badge { font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
-.meter { margin-top: 8px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
-.bar { flex: 1; height: 6px; border-radius: 4px; background: var(--panel2); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
-.crumbs { display: flex; gap: 2px; align-items: center; overflow-x: auto; scrollbar-width: none; margin-top: 8px; white-space: nowrap; }
+main { width: 100%; max-width: 944px; margin: 0 auto auto; padding: 0 var(--pad) calc(28px + env(safe-area-inset-bottom)); }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: calc(24px + env(safe-area-inset-top)); }
+.top, .path, .tools, .meter, .crumbs, .search { display: flex; align-items: center; gap: 10px; }
+.logo { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.logo svg { width: 70%; height: 70%; stroke: none; fill: currentColor; }
+h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.035em; margin: 0; }
+.badge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: var(--panel2); }
+.meter { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 5px; border-radius: 4px; background: var(--strong); overflow: hidden; }
+.meter .bar { width: clamp(70px, 10vw, 136px); }
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+.tools { margin-top: 20px; gap: 8px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 42px; border-radius: 11px;
+  padding: 6px 15px; background: var(--panel2); font-size: 15px; font-weight: 600; }
+.btn svg { width: 18px; height: 18px; }
+.btn.primary, .btn[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.danger { color: var(--bad); }
+.search { flex: 1; min-width: 0; height: 42px; gap: 8px; padding: 0 12px; background: var(--panel2); border-radius: 11px; color: var(--muted); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: var(--text); padding: 0; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search:focus-within, .field:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.path { margin-top: 8px; border-bottom: 1px solid var(--line); justify-content: space-between; }
+.crumbs { gap: 6px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
 .crumbs::-webkit-scrollbar { display: none; }
-.crumbs button { border: 0; background: none; padding: 4px 6px; border-radius: 6px; color: var(--muted); font-size: 14px; }
+.crumbs button, #sort { min-height: 44px; color: var(--muted); font-size: 15px; font-weight: 500; }
+.crumbs button { max-width: 70vw; overflow: hidden; text-overflow: ellipsis; flex: none; outline-offset: -2px; }
 .crumbs button:last-child { color: var(--text); font-weight: 650; }
-.crumbs span { color: var(--muted); opacity: .6; }
-.tools { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.tools button, .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; min-height: 40px; padding: 6px 12px;
-  display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
-.tools button svg, .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.danger { color: var(--bad); }
-.search { flex: 1 1 160px; display: flex; min-width: 0; }
-.search input { width: 100%; min-height: 40px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 12px; outline: none; }
-.search input:focus, .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.note { margin: 12px 16px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
-.note b { color: var(--text); }
-ul.list { list-style: none; margin: 8px 0 0; padding: 0; }
-.row { display: flex; align-items: center; gap: 12px; padding: 8px 16px; min-height: 56px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.row:hover { background: var(--panel); }
+.crumbs svg { width: 15px; height: 15px; color: var(--muted); }
+#sort { display: flex; align-items: center; gap: 6px; flex: none; font-size: 14px; }
+#sort svg { width: 16px; height: 16px; }
+.note { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--panel); color: var(--muted); }
+.list .row { scroll-margin-block: min(240px, 35vh) 125px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.row, .open { display: flex; align-items: center; gap: 12px; min-width: 0; text-align: left; }
+.row { min-height: 60px; border-bottom: 1px solid var(--soft); }
+.open { flex: 1; min-height: 59px; border-radius: 8px; }
 .row.sel { background: var(--accent-soft); }
-.row .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--panel2); }
-.row .ic svg { width: 22px; height: 22px; fill: var(--muted); }
-.row .ic.dir { background: transparent; }
-.row .ic.dir svg { width: 30px; height: 30px; fill: var(--folder); }
-.row .ic.audio svg { fill: var(--accent); }
-.row .txt { flex: 1; min-width: 0; }
-.row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .more { border: 0; background: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none; }
-.row .more:hover { background: var(--panel2); }
-.row .more svg { width: 20px; height: 20px; fill: var(--muted); }
-.check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); flex: none; display: grid; place-items: center; }
+.row .ic { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--panel2); color: var(--muted); }
+.row .ic svg { width: 22px; height: 22px; }
+.row .ic.dir, .row .ic.audio { color: var(--accent); }
+.row .txt { flex: 1; min-width: 0; line-height: 1.35; }
+.name, .meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name { font-weight: 500; }
+.meta { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta span::after { content: " · "; }
+.more, .x { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--muted); }
+.x { width: 34px; height: 34px; background: var(--panel2); }
+#settings { width: 42px; height: 42px; color: var(--text); }
+#settings svg { width: 23px; height: 23px; }
+.check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; display: grid; place-items: center; }
 .row.sel .check { background: var(--accent); border-color: var(--accent); }
-.row.sel .check::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--accent-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-.empty { text-align: center; color: var(--muted); padding: 48px 16px; }
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+.row.sel .check::after { content: ""; width: 10px; height: 5px; border: 2px solid var(--accent-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .row { padding: 0 8px; margin: 0 -8px; }
+  .row:is(:hover, .sel) { border-radius: 8px; }
+  .details { display: flex; align-items: center; gap: 20px; }
+  .details .name { flex: 1; }
+  .details .meta { display: flex; justify-content: flex-end; gap: 24px; text-align: right; }
+  .details time { width: 120px; }
+  .details .meta span::after { content: none; }
+}
+@media (max-width: 699px) {
+  header { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .top { gap: 8px; flex-wrap: wrap; }
+  .top .logo { width: 31px; height: 31px; border-radius: 8px; }
+  h1 { font-size: 27px; }
+  .meter { order: 1; flex-basis: 100%; font-size: 12px; }
+  .meter .bar { flex: 1; height: 4px; }
+  #settings { margin-left: auto; }
+  .tools { flex-wrap: wrap; margin-top: 12px; }
+  .tools .btn { flex: 1; min-height: 44px; padding: 0 5px; font-size: 14px; gap: 5px; }
+  .search { flex-basis: 100%; }
+  .ro .search { flex-basis: 60%; }
+  .path { margin-top: 2px; }
+  .list .row.sel { margin-inline: -8px; padding-inline: 8px; border-radius: 8px; }
+  .more { width: 44px; height: 44px; margin-right: -8px; }
+}
+@media (max-height: 540px) { header { position: static; } }
+
+/* The action bar stays within reach and leaves room for the last file. */
+.dock { position: sticky; bottom: 0; z-index: 6; padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom));
   display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-.dock > * { pointer-events: auto; max-width: 860px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 14px; box-shadow: var(--shadow); padding: 10px 12px; }
-.selbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.selbar b { flex: 1; min-width: 90px; }
-.ups .head { display: flex; align-items: center; gap: 8px; }
-.ups .head b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ups .bar { margin-top: 8px; height: 8px; }
-.ups .sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.player { display: flex; flex-direction: column; gap: 6px; }
-.player .head { display: flex; gap: 8px; align-items: center; }
-.player .head b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player audio { width: 100%; height: 40px; }
-.x { border: 0; background: var(--panel2); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-.x svg { width: 16px; height: 16px; fill: var(--muted); }
-.scrim { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .45); display: flex; align-items: flex-end; justify-content: center; }
-@media (min-width: 640px) { .scrim { align-items: center; } }
-.sheet { background: var(--panel); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-  max-height: 88vh; overflow: auto; box-shadow: var(--shadow); }
-@media (min-width: 640px) { .sheet { border-radius: 18px; } }
-.sheet h2 { font-size: 17px; margin: 0 0 4px; word-break: break-word; }
-.sheet .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; word-break: break-word; }
-.acts { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
-.acts button { border: 0; background: none; text-align: left; padding: 12px 10px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
-.acts button:hover { background: var(--panel2); }
-.acts button svg { width: 20px; height: 20px; fill: var(--muted); }
-.acts button.danger { color: var(--bad); }
-.acts button.danger svg { fill: var(--bad); }
-.field { width: 100%; min-height: 44px; border: 1px solid var(--line); background: var(--panel2); border-radius: 10px; padding: 8px 12px; outline: none; }
-.btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
-.err { color: var(--bad); font-size: 13px; min-height: 18px; margin-top: 6px; }
-.preview { margin: 4px 0 8px; border-radius: 12px; overflow: hidden; background: var(--panel2); }
+.dock > * { pointer-events: auto; max-width: 912px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 10px 12px; }
+.selbar, .dock .head { display: flex; align-items: center; gap: 8px; }
+.selbar b, .dock .head b { flex: 1; min-width: 0; font-size: 15px; }
+.dock .head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ups .bar, .player audio { margin-top: 6px; }
+.ups .sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.player audio { display: block; width: 100%; height: 40px; }
+@media (max-width: 699px) {
+  .selbar { flex-wrap: wrap; gap: 4px; padding: 8px; }
+  .selbar b { flex-basis: calc(100% - 42px); padding-left: 6px; }
+  .selbar .btn { order: 1; flex: 1; flex-direction: column; gap: 3px; padding: 5px 0; font-size: 12px; background: none; }
+}
+
+/* Dialogs and phone sheets. */
+.scrim { position: fixed; inset: 0; z-index: 10; background: var(--scrim); display: flex; align-items: center; justify-content: center; }
+.sheet { background: var(--panel); width: 100%; max-width: 460px; border-radius: 16px; padding: 20px;
+  max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain; box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.sheet h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; margin: 0 0 6px; }
+.sheet .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.acts { margin: 12px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.acts button { width: 100%; text-align: left; min-height: 42px; padding: 6px 8px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.acts button svg { color: var(--muted); }
+.acts button.danger svg { color: inherit; }
+.acts [aria-pressed=true] { font-weight: 650; }
+.acts [aria-pressed=false] svg { visibility: hidden; }
+.acts + .sub { margin: 10px 8px 0; }
+.field { width: 100%; min-height: 44px; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 8px 12px; }
+.sheet h2 + form { margin-top: 14px; }
+.btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.err { color: var(--bad); font-size: 14px; margin-top: 8px; }
+.err:empty { display: none; }
+.preview { margin: 8px 0; border-radius: 12px; overflow: hidden; background: var(--panel2); }
 .preview img { display: block; max-width: 100%; max-height: 55vh; margin: 0 auto; }
 .preview pre { margin: 0; padding: 12px; max-height: 50vh; overflow: auto; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
 .picker { border: 1px solid var(--line); border-radius: 12px; max-height: 45vh; overflow: auto; margin-top: 8px; }
-.picker .row { min-height: 44px; padding: 6px 12px; }
-.picker .row .ic { width: 28px; height: 28px; }
-.pin { font-size: 28px; letter-spacing: .4em; text-align: center; font-weight: 700; }
-.login { max-width: 420px; margin: 12vh auto 0; padding: 0 16px; text-align: center; }
-.login .logo { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 12px; }
-.login .logo svg { width: 32px; height: 32px; }
-.login p { color: var(--muted); }
-.drop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .5); display: grid; place-items: center; pointer-events: none; }
-.drop div { background: var(--panel); border: 2px dashed var(--accent); border-radius: 18px; padding: 32px 40px; font-weight: 650; font-size: 18px; }
+.picker .row { width: 100%; margin: 0; min-height: 48px; padding: 6px 12px; outline-offset: -2px; }
+.picker .row .ic { width: 30px; height: 30px; }
+@media (max-width: 639px) {
+  .scrim { align-items: flex-end; }
+  .sheet { max-width: none; border-radius: 16px 16px 0 0; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .sheet::before { content: ""; display: block; width: 36px; height: 5px; flex: none; border-radius: 4px; background: var(--strong); margin: 0 auto 16px; }
+  .acts button { min-height: 50px; font-size: 16px; }
+  .btns .btn { min-height: 44px; padding-inline: 12px; }
+}
+
+.appearance { border: 0; padding: 0; margin: 20px 0; min-width: 0; }
+.appearance legend { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin-bottom: 7px; }
+.segment { display: flex; background: var(--panel2); padding: 3px; border-radius: 11px; }
+.segment label { flex: 1; position: relative; text-align: center; }
+.segment input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.segment span { display: block; padding: 8px 0; font-size: 14px; font-weight: 500; border-radius: 8px; }
+.segment input:checked + span { background: var(--panel); font-weight: 650; box-shadow: 0 0 0 1px var(--line); }
+[data-theme=dark] .segment input:checked + span { background: var(--strong); }
+.segment input:focus-visible + span { outline: 2px solid var(--accent); }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-block: 1px solid var(--line); padding: 14px 0; margin-bottom: 14px; cursor: pointer; }
+.option small { display: block; margin-top: 3px; color: var(--muted); }
+#hid { appearance: none; cursor: pointer; flex: none; width: 49px; padding: 3px; margin: 0; border-radius: 20px; background: var(--strong); }
+#hid::before { display: block; content: ""; width: 25px; height: 25px; border-radius: 50%; background: white; }
+#hid:checked { background: var(--accent); }
+#hid:checked::before { transform: translateX(18px); background: var(--accent-ink); }
+.login { width: 100%; max-width: 392px; margin: auto; padding: 32px var(--pad); text-align: center; }
+.login .logo { width: 72px; height: 72px; border-radius: 16px; margin: 0 auto 18px; }
+.login p { color: var(--muted); margin: 8px 0 26px; }
+.login .hint { font-size: 14px; border-top: 1px solid var(--line); margin: 26px 0 0; padding-top: 18px; }
+.pin { font-size: 32px; padding: 0 0 0 .45em; letter-spacing: .45em; text-align: center; font-weight: 600; height: 64px; background: var(--panel); border-radius: 14px; }
+.pin::placeholder { color: var(--strong); }
+.login .btn { width: 100%; min-height: 50px; font-size: 17px; margin-top: 18px; border-radius: 14px; }
+.drop { position: fixed; inset: 0; z-index: 20; background: var(--scrim); display: grid; place-items: center; pointer-events: none; }
+.drop div { background: var(--panel); border: 2px dashed var(--accent); border-radius: 16px; padding: 32px 40px; font-weight: 650; font-size: 18px; }
+@media (hover: hover) {
+  .row:hover:not(.sel), .more:hover, .acts button:hover { background: var(--hover); }
+  .btn:hover:not(:disabled), .x:hover, #settings:hover { background: var(--strong); }
+  .btn.primary:hover:not(:disabled), .btn[aria-pressed=true]:hover { background: var(--accent); opacity: .9; }
+  .crumbs button:hover, #sort:hover, .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .x, #hid, #hid::before { transition: background-color .15s, transform .15s; }
+  .btn:active:not(:disabled), .x:active { transform: scale(.97); }
+  .bar i { transition: width .25s; }
+  .sheet { animation: appear .18s ease-out; }
+  @keyframes appear { from { transform: translateY(10px); opacity: 0; } }
+}
 .sheet:focus { outline: none; }
-.sheet.tagsheet { max-width: 560px; display: flex; flex-direction: column; overflow: hidden; }
+.sheet.tagsheet { display: flex; flex-direction: column; overflow: hidden; }
+@media (min-width: 640px) { .sheet.tagsheet { max-width: 560px; } }
 .tagform { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .tagform .body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 -16px; padding: 4px 16px 8px; }
 .tagform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -136,7 +221,7 @@ ul.list { list-style: none; margin: 8px 0 0; padding: 0; }
 .cover { display: flex; gap: 14px; align-items: center; margin: 0 0 12px; }
 .cover .art { width: 88px; height: 88px; border-radius: 12px; background: var(--panel2); flex: none; display: grid; place-items: center; overflow: hidden; }
 .cover .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cover .art svg { width: 34px; height: 34px; fill: var(--muted); }
+.cover .art svg { width: 34px; height: 34px; color: var(--muted); }
 .cover .what { flex: 1; min-width: 0; }
 .cover .what .sub { margin: 0; }
 .cover label { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; }
@@ -154,55 +239,62 @@ ul.list { list-style: none; margin: 8px 0 0; padding: 0; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></symbol>
-  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></symbol>
-  <symbol id="i-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
-  <symbol id="i-zip" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2 6h-2v2h2v2h-2v2h-2v-2h2v-2h-2v-2h2v-2h-2V8h2v2h2v2z"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
-  <symbol id="i-newdir" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z"/></symbol>
-  <symbol id="i-select" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-9 14l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></symbol>
-  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
-  <symbol id="i-move" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM5.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 1 1 0 3z"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.9a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5-2.2-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 24 24"><path opacity=".55" d="M2 6a2 2 0 0 1 2-2h5l2.5 2H20a2 2 0 0 1 2 2v7H2Z"/><rect x="2" y="8" width="20" height="12" rx="2.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l2.5 2.5H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m5 20 10-10 6 6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><use href="#i-file"/><path d="M8 12h8m-8 4h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 17h16M9 3v8l2.5-2 2.5 2V3"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v11h16V9m-10 4h4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-newdir" viewBox="0 0 24 24"><use href="#i-folder"/><path d="M12 10v7m-3.5-3.5h7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3a2.8 2.8 0 0 1 4 4L8 20ZM15 5l4 4"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><use href="#i-folder"/><path d="M8 13.5h8m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.25"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
 </svg>
 
 <section id="login" class="login hidden">
-  <div class="logo"><svg><use href="#i-folder"/></svg></div>
+  <div class="logo"><svg><use href="#i-mark"/></svg></div>
   <h1>Q2 Files</h1>
-  <p>Enter the PIN on the Q2's screen<br>(Library → Apps → File Browser).</p>
+  <p>Enter the 6-digit PIN on your Q2.</p>
   <form id="pinform"><input class="field pin" id="pinv" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="PIN">
-    <div class="err" id="pinerr"></div><button class="btn primary" style="width:100%;justify-content:center;margin-top:8px">Continue</button></form>
+    <div class="err" id="pinerr" role="alert"></div><button class="btn primary">Continue</button></form>
+  <p class="hint">On your Q2, open <b>Library → Apps → File Browser</b> to see the PIN or scan the QR code.</p>
 </section>
 
 <main id="app" class="hidden">
   <header>
     <div class="top">
-      <div class="logo"><svg><use href="#i-folder"/></svg></div>
+      <div class="logo"><svg><use href="#i-mark"/></svg></div>
       <h1>Q2 Files</h1>
       <span class="badge hidden" id="ro">Read only</span>
+      <div class="meter"><div class="bar"><i id="used"></i></div><span id="room"></span></div>
       <button class="x" id="settings" title="Options" aria-label="Options"><svg><use href="#i-gear"/></svg></button>
     </div>
-    <div class="meter"><div class="bar"><i id="used"></i></div><span id="room"></span></div>
-    <nav class="crumbs" id="crumbs" aria-label="Folder"></nav>
     <div class="tools">
-      <button id="up" class="can-change"><svg><use href="#i-upload"/></svg>Upload</button>
-      <button id="mkdir" class="can-change"><svg><use href="#i-newdir"/></svg>Folder</button>
-      <button id="selmode"><svg><use href="#i-select"/></svg>Select</button>
+      <form class="search" id="searchform" role="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search this folder" enterkeyhint="search" aria-label="Search this folder and subfolders"></form>
+      <button id="up" class="btn primary can-change"><svg><use href="#i-upload"/></svg>Upload</button>
+      <button id="mkdir" class="btn can-change" title="New folder"><svg><use href="#i-newdir"/></svg>Folder</button>
+      <button id="selmode" class="btn"><svg><use href="#i-select"/></svg>Select</button>
+    </div>
+    <div class="path">
+      <nav class="crumbs" id="crumbs" aria-label="Folder"></nav>
       <button id="sort"><svg><use href="#i-sort"/></svg><span id="sortname">Name</span></button>
-      <form class="search" id="searchform"><input id="q" type="search" placeholder="Search here and below" enterkeyhint="search" aria-label="Search"></form>
     </div>
   </header>
   <div id="notice" class="note hidden"></div>
@@ -256,6 +348,18 @@ const el = (tag, props = {}, ...kids) => {
 const icon = id => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#i-" + id); s.append(u); return s; };
 const store = { get(k, d) { try { const v = localStorage.getItem("q2fb." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("q2fb." + k, JSON.stringify(v)); } catch {} } };
+
+// Apply the saved appearance before the PIN screen or folder paints.
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+let appearance = store.get("theme", "auto");
+if (appearance !== "light" && appearance !== "dark") appearance = "auto";
+function applyTheme() {
+  const dark = appearance === "auto" ? systemDark.matches : appearance === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0b0d" : "#f5f5f7";
+}
+applyTheme();
+systemDark.addEventListener("change", applyTheme);
 
 const S = { path: "/", entries: [], sel: new Set(), selecting: false, sort: store.get("sort", "name"), desc: store.get("desc", false),
   hidden: store.get("hidden", false), readOnly: false, searching: "", found: null, uploading: null, view: [], anchor: null,
@@ -351,7 +455,7 @@ function crumbs() {
   const c = $("#crumbs"); c.textContent = "";
   const parts = S.path.split("/").filter(Boolean);
   c.append(el("button", { text: "Card", onclick: () => load("/") }));
-  parts.forEach((p, i) => { c.append(el("span", { text: "›" }), el("button", { text: p, onclick: () => load("/" + parts.slice(0, i + 1).join("/")) })); });
+  parts.forEach((p, i) => { c.append(icon("next"), el("button", { text: p, onclick: () => load("/" + parts.slice(0, i + 1).join("/")) })); });
   c.scrollLeft = c.scrollWidth;
 }
 
@@ -362,19 +466,30 @@ function render() {
   S.view = items.map(e => e.path || join(S.path, e.name));
   for (const e of items) {
     const p = e.path || join(S.path, e.name), k = kind(e);
-    const li = el("li", { class: "row" + (S.sel.has(p) ? " sel" : ""), "data-path": p,
-      onmousedown: ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); } }); // no text selection
-    if (S.selecting) li.append(el("span", { class: "check" }));
-    const meta = S.found ? where(parent(p)) : (e.dir ? when(e.mtime) : size(e.size) + " · " + when(e.mtime));
-    li.append(el("span", { class: "ic " + (k === "folder" ? "dir" : k) }, icon(k)),
-      el("span", { class: "txt" }, el("div", { class: "name", text: e.name }), el("div", { class: "meta", text: meta })));
-    if (!S.selecting) li.append(el("button", { class: "more", title: "More", "aria-label": "More for " + e.name, onclick: ev => { ev.stopPropagation(); sheet(e, p); } }, icon("more")));
-    li.onclick = ev => {
-      if (S.selecting || ev.shiftKey || ev.ctrlKey || ev.metaKey) { pick(p, ev.shiftKey); return; }
-      if (e.dir) load(p); else if (playable(e)) play(p); else sheet(e, p);
-    };
+    const li = el("li", { class: "row" + (S.sel.has(p) ? " sel" : ""), "data-path": p });
+    const open = el("button", { class: "open",
+      onmousedown: ev => { if (ev.shiftKey || ev.ctrlKey || ev.metaKey) ev.preventDefault(); },
+      onclick: ev => {
+        if (S.selecting || ev.shiftKey || ev.ctrlKey || ev.metaKey) { pick(p, ev.shiftKey); return; }
+        if (e.dir) load(p); else if (playable(e)) play(p); else sheet(e, p);
+      } });
+    if (S.selecting) {
+      open.setAttribute("aria-pressed", S.sel.has(p));
+      open.append(el("span", { class: "check" }));
+    }
+    const meta = el("span", { class: "meta" });
+    if (S.found) meta.textContent = where(parent(p));
+    else {
+      if (!e.dir) meta.append(el("span", { text: size(e.size) }));
+      meta.append(el("time", { text: when(e.mtime) }));
+    }
+    open.append(el("span", { class: "ic " + (k === "folder" ? "dir" : k) }, icon(k)),
+      el("span", { class: S.found ? "txt" : "txt details" }, el("span", { class: "name", text: e.name }), meta));
+    li.append(open);
+    if (!S.selecting) li.append(el("button", { class: "more", title: "More", "aria-label": "More for " + e.name, onclick: () => sheet(e, p) }, icon("more")));
     list.append(li);
   }
+  $("#selmode").setAttribute("aria-pressed", S.selecting);
   const empty = $("#empty");
   empty.textContent = S.found ? `Nothing named like “${S.searching}” here.` : "This folder is empty." + (S.readOnly ? "" : " Upload files, or drop them here.");
   empty.classList.toggle("hidden", items.length > 0);
@@ -395,7 +510,11 @@ function pick(p, range) {
   } else S.sel.has(p) ? S.sel.delete(p) : S.sel.add(p);
   S.anchor = p;
   if (!$("#list .check")) { render(); return; } // Select just started: the rows get their checks
-  for (const li of $("#list").children) li.classList.toggle("sel", S.sel.has(li.dataset.path));
+  for (const li of $("#list").children) {
+    const selected = S.sel.has(li.dataset.path);
+    li.classList.toggle("sel", selected);
+    li.firstElementChild.setAttribute("aria-pressed", selected);
+  }
   selbar();
 }
 function unselect() { S.selecting = false; S.sel.clear(); render(); }
@@ -422,9 +541,11 @@ const ORDERS = [["name", false, "Name, A to Z"], ["name", true, "Name, Z to A"],
   ["date", false, "Oldest first"], ["size", true, "Largest first"], ["size", false, "Smallest first"]];
 $("#sort").onclick = () => {
   const acts = el("div", { class: "acts" });
-  for (const [k, d, label] of ORDERS)
-    acts.append(el("button", { style: k === S.sort && d === S.desc ? "font-weight:700;color:var(--accent)" : "",
-      onclick: () => { S.sort = k; S.desc = d; store.set("sort", k); store.set("desc", d); close(); render(); } }, icon("sort"), label));
+  for (const [k, d, label] of ORDERS) {
+    const active = k === S.sort && d === S.desc;
+    acts.append(el("button", { "aria-pressed": active,
+      onclick: () => { S.sort = k; S.desc = d; store.set("sort", k); store.set("desc", d); close(); render(); } }, icon("check"), label));
+  }
   modal(el("h2", { text: "Sort folders and files" }), acts);
 };
 
@@ -445,14 +566,24 @@ $("#playstop").onclick = () => { const a = $("#audio"); a.pause(); a.removeAttri
 // Modals: a sheet over a scrim, closed by its buttons, the scrim or Escape.
 function modal(...kids) {
   const m = $("#modal"); m.textContent = "";
-  const sh = el("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, ...kids);
+  m.trigger = document.activeElement;
+  const sh = el("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "sheet-title" }, ...kids);
   const scrim = el("div", { class: "scrim", onclick: e => { if (e.target === scrim) close(); } }, sh);
+  sh.querySelector("h2").id = "sheet-title";
   m.append(scrim);
+  sh.tabIndex = -1; sh.focus();
+  trap(sh);
   return sh;
 }
 // closeGuard, when it says so, keeps the dialog open (tags being saved).
 let closeGuard = null;
-function close() { if (closeGuard && closeGuard()) return; $("#modal").textContent = ""; }
+function close() {
+  if (closeGuard && closeGuard()) return;
+  const m = $("#modal");
+  m.textContent = "";
+  m.trigger?.focus({ preventScroll: true });
+  m.trigger = null;
+}
 // Escape closes a dialog, else ends Select; Ctrl- or Cmd-A chooses every row shown (not while typing).
 document.addEventListener("keydown", e => {
   const open = $("#modal").childElementCount > 0;
@@ -522,7 +653,7 @@ async function reload() { if (S.found) await search(S.searching); else await loa
 
 function removeDialog(paths) {
   const what = paths.length === 1 ? "“" + base(paths[0]) + "”" : paths.length + " items";
-  const go = el("button", { class: "btn primary", text: "Delete", style: "background:var(--bad);border-color:var(--bad)" });
+  const go = el("button", { class: "btn primary", text: "Delete", style: "background:var(--bad)" });
   go.onclick = async () => {
     go.disabled = true;
     try { await api("delete", { method: "POST", body: { paths } }); close(); S.sel.clear(); S.selecting = false; await reload(); toast("Deleted " + what); }
@@ -540,11 +671,11 @@ async function moveDialog(paths) {
     try {
       const r = await api("list", { query: { path: dir, hidden: S.hidden ? "1" : "0" } });
       at = r.path; title.textContent = where(at); list.textContent = "";
-      if (at !== "/") list.append(el("div", { class: "row", onclick: () => show(parent(at)) }, el("span", { class: "ic dir" }, icon("folder")), el("span", { class: "txt", text: "‹ Back" })));
+      if (at !== "/") list.append(el("button", { class: "row", onclick: () => show(parent(at)) }, el("span", { class: "ic dir" }, icon("folder")), el("span", { class: "txt", text: "‹ Back" })));
       for (const e of r.entries.filter(e => e.dir)) {
         const p = join(at, e.name), inside = paths.some(x => p === x || p.startsWith(x + "/"));
-        list.append(el("div", { class: "row", style: inside ? "opacity:.4;pointer-events:none" : "", onclick: () => show(p) },
-          el("span", { class: "ic dir" }, icon("folder")), el("span", { class: "txt" }, el("div", { class: "name", text: e.name }))));
+        list.append(el("button", { class: "row", ...(inside ? { disabled: "" } : {}), onclick: () => show(p) },
+          el("span", { class: "ic dir" }, icon("folder")), el("span", { class: "txt" }, el("span", { class: "name", text: e.name }))));
       }
       go.disabled = paths.every(x => parent(x) === at);
     } catch (e) { err.textContent = e.message; }
@@ -595,7 +726,7 @@ function picKind(m) {
 function trap(sh) {
   sh.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
-    const all = [...sh.querySelectorAll("button, input, textarea, summary")].filter(x => !x.matches(":disabled") && x.offsetParent !== null);
+    const all = [...sh.querySelectorAll("button, input, textarea, summary")].filter(x => !x.matches(":disabled, [type=radio]:not(:checked)") && x.offsetParent !== null);
     if (!all.length) return;
     const i = all.indexOf(document.activeElement);
     if (e.shiftKey ? i <= 0 : i < 0 || i === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
@@ -648,11 +779,10 @@ $("#libgo").onclick = async () => {
 };
 
 async function tagDialog(paths) {
-  const head = el("h2", { id: "taghead", text: paths.length === 1 ? base(paths[0]) || "Card" : paths.length + " items" });
+  const head = el("h2", { text: paths.length === 1 ? base(paths[0]) || "Card" : paths.length + " items" });
   const sub = el("p", { class: "sub", text: "Reading the tags…" });
   const sh = modal(head, sub);
-  sh.classList.add("tagsheet"); sh.setAttribute("aria-labelledby", "taghead"); sh.tabIndex = -1; sh.focus();
-  trap(sh);
+  sh.classList.add("tagsheet");
   const closer = () => el("div", { class: "btns" }, el("button", { class: "btn", text: "Close", onclick: close }));
   let files;
   try { files = (await api("tags", { query: { path: paths } })).files || []; }
@@ -876,20 +1006,29 @@ $("#searchform").onsubmit = e => { e.preventDefault(); $("#q").blur(); search($(
 $("#q").addEventListener("input", e => { if (!e.target.value && S.found) search(""); });
 
 $("#settings").onclick = () => {
-  const box = el("input", { type: "checkbox", id: "hid" }); box.checked = S.hidden;
+  const choices = el("div", { class: "segment" });
+  for (const label of ["Auto", "Light", "Dark"]) {
+    const value = label.toLowerCase();
+    const radio = el("input", { type: "radio", name: "theme", value });
+    radio.checked = appearance === value;
+    radio.onchange = () => { appearance = value; store.set("theme", value); applyTheme(); };
+    choices.append(el("label", {}, radio, el("span", { text: label })));
+  }
+  const box = el("input", { type: "checkbox", id: "hid", role: "switch" }); box.checked = S.hidden;
   box.onchange = () => { S.hidden = box.checked; store.set("hidden", S.hidden); load(S.path, true); };
   modal(el("h2", { text: "Options" }),
-    el("label", { style: "display:flex;gap:10px;align-items:center;padding:10px 0" }, box, el("span", { text: "Show hidden files (names starting with a dot: the add-ons' settings)" })),
-    el("p", { class: "sub", text: S.readOnly ? "Read only is on: turn it off on the Q2 (Library → Apps → File Browser) to upload, rename, move and delete." :
-      "Read only can be turned on from the Q2: Library → Apps → File Browser." }),
-    el("p", { class: "sub", text: "File Browser turns off on its own after a while unused. Turn it on again from the Q2." }),
-    el("div", { class: "btns" }, el("button", { class: "btn", text: "Close", onclick: close })));
+    el("fieldset", { class: "appearance" }, el("legend", { text: "Appearance" }), choices),
+    el("label", { class: "option" }, el("span", {}, "Show hidden files", el("small", { text: "Names starting with a dot, including apps." })), box),
+    el("p", { class: "sub", text: S.readOnly ? "Read Only is on. To make changes, turn it off on your Q2 in Library → Apps → File Browser." :
+      "To prevent changes, enable Read Only in Library → Apps → File Browser on your Q2." }),
+    el("p", { class: "sub", text: "After File Browser turns off from inactivity, reopen it on your Q2 to reconnect." }),
+    el("div", { class: "btns" }, el("button", { class: "btn primary", text: "Done", onclick: close })));
 };
 
 // Uploads: one file at a time (the Q2 writes to its card in chunks), each a PUT of its bytes.
 $("#up").onclick = () => {
   modal(el("h2", { text: "Upload to " + (S.path === "/" ? "the card" : base(S.path)) }), el("div", { class: "acts" },
-    el("button", { onclick: () => { close(); $("#pickfiles").click(); } }, icon("audio"), "Files"),
+    el("button", { onclick: () => { close(); $("#pickfiles").click(); } }, icon("file"), "Files"),
     el("button", { onclick: () => { close(); $("#pickdir").click(); } }, icon("folder"), "A folder, with everything in it")),
     el("p", { class: "sub", text: "On a computer you can also drop files and folders on this page." }));
 };
