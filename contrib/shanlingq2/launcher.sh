@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installed as /mnt/mmc/.filebrowser/run. Q2 Pod starts it from its File Browser row (a card app,
+# Installed as run in the app folder. Q2 Pod starts it from its File Browser row (a card app,
 # q2-pod's patch/addon.c). It runs from /tmp, never the card: the app and this launcher are
 # copied there first and the card's copy of this script is left at once (exec), so nothing keeps
 # the card busy and USB storage can always take it. The loop restarts the app after a failure,
@@ -8,7 +8,8 @@
 pid=/tmp/q2-filebrowser
 if [ "$1" != --loop ]; then
     [ -f $pid ] && kill -0 "$(cat $pid)" 2>/dev/null && exit 0
-    dir=$(cd "$(dirname "$0")" && pwd)
+    dir=${Q2_APP_DIR:-$(cd "$(dirname "$0")" && pwd)}
+    [ -n "$dir" ] || exit 1
     cp -f "$dir/q2-filebrowser" /tmp/q2-filebrowser.bin && chmod 755 /tmp/q2-filebrowser.bin || exit 1
     cp -f "$0" /tmp/q2-filebrowser.run || exit 1
     cd /tmp
