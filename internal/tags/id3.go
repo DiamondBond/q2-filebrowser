@@ -793,15 +793,21 @@ func id3Inflate(b []byte, most, size int64) ([]byte, error) {
 		return nil, err
 	}
 	defer zr.Close()
-	var out bytes.Buffer
+	r := io.LimitReader(zr, most+1)
+	var data []byte
 	if size > 0 {
+		var out bytes.Buffer
 		out.Grow(int(size) + bytes.MinRead)
+		_, err = out.ReadFrom(r)
+		data = out.Bytes()
+	} else {
+		// A buffer growing by doubling can reserve twice the limit just to read the last byte.
+		data, err = io.ReadAll(r)
 	}
-	_, err = out.ReadFrom(io.LimitReader(zr, most+1))
-	if err == nil && (int64(out.Len()) > most || out.Len() == 0) {
+	if err == nil && (int64(len(data)) > most || len(data) == 0) {
 		err = ErrCorrupt
 	}
-	return out.Bytes(), err
+	return data, err
 }
 
 // id3From22 are v2.2's frame ids that have a v2.3 form, the body as it was but for PIC's. iTunes'

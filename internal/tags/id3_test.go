@@ -250,11 +250,13 @@ func TestID3v24FrameFlags(t *testing.T) {
 		rawFrame(4, "TIT2", append([]byte{0x81}, utf8z("Grouped")...), 0, 0x40),
 		rawFrame(4, "APIC", append(dli(len(apic)), unsyncAll(apic)...), 0, 0x03),
 		rawFrame(4, "TALB", append(dli(len(album)), deflate(album)...), 0, 0x09),
+		rawFrame(4, "TCON", deflate(lat("Jazz")), 0, 0x08), // no data length indicator
 		rawFrame(4, "TPE1", append([]byte{1}, "secret"...), 0, 0x04),
 		rawFrame(4, "TCOM", lat("Kept"), 0x40, 0),
 	)
 	tag := mustParse(t, b)
-	if f := tag.fields(); f[Title] != "Grouped" || f[Album] != "Compressed album" || f[Artist] != "" || f[Composer] != "Kept" {
+	if f := tag.fields(); f[Title] != "Grouped" || f[Album] != "Compressed album" ||
+		f[Genre] != "Jazz" || f[Artist] != "" || f[Composer] != "Kept" {
 		t.Fatalf("fields %#v", f)
 	}
 	if p := tag.picture(); p == nil || !bytes.Equal(p.Data, testJPEG) {
@@ -267,6 +269,7 @@ func TestID3v24FrameFlags(t *testing.T) {
 		rawFrame(4, "TIT2", utf8z("Grouped")),
 		rawFrame(4, "APIC", apic),
 		rawFrame(4, "TALB", album),
+		rawFrame(4, "TCON", lat("Jazz")),
 		rawFrame(4, "TCOM", lat("Kept"), 0x40, 0), // the status flag stays; format flags go
 	)
 	if out := tag.encode(0); !bytes.Equal(out, want) {
