@@ -2,7 +2,7 @@ Shanling Q2 tools
 =================
 
 The Q2 runs Linux 5.10 on an Ingenic X2000 (MIPS32r2, nan2008) with glibc 2.28 and no IPv6.
-q2-filebrowser runs from the card's .filebrowser folder as a Q2 Pod card app (q2-pod's
+q2-filebrowser runs from the card as a Q2 Pod card app (q2-pod's
 patch/addon.c): Q2 Pod lists it in Library -> Apps, turns it on from that row and shows its QR code, draws
 its page and keeps the Q2 awake while files move. Nothing is flashed for it.
 
@@ -54,7 +54,9 @@ contrib/shanlingq2/test_launcher.py tests the launcher. Releases are built and p
 Device
 ------
 
-Q2 Pod runs /bin/sh /mnt/mmc/.filebrowser/run when its File Browser row is pressed and it
+Q2 Pod passes the app directory in Q2_APP_DIR. It is /mnt/mmc/.q2/apps/filebrowser/
+or /mnt/mmc/.filebrowser/ before the move. On older firmware the launcher uses its own folder.
+Q2 Pod runs /bin/sh "$Q2_APP_DIR/run" when its File Browser row is pressed and it
 isn't running. The launcher copies q2-filebrowser and itself to /tmp and leaves the card at once; the
 loop restarts it after a crash, waiting 5 s and doubling to a minute, and leaves its pid in
 /tmp/q2-filebrowser. An exit of 0 (turned off from the Q2, or idle for idle_minutes) ends the loop.
@@ -99,6 +101,6 @@ place once it is all there (and of the length the browser said), and a broken up
       /api/state also says tags, library (whether it can be asked) and tag_exts. Errors are JSON
       {"error": "..."} with the HTTP status: 403 read only, 404 not there, 409 a name taken, 413 too
       big, 415 not a song File Browser can tag, 503 the card away, 507 no room
-  .filebrowser/config.json
+  config.json in the app directory
       web_key and pin (delete them for new ones), read_only, and idle_minutes (0: never off by
       itself); updates keep it

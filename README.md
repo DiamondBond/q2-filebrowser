@@ -49,9 +49,11 @@ A tag that fits the room the file keeps for tags is written in place; otherwise 
 
 ## Update and remove
 
-**Library → App Store** shows **Update** when a newer release is out. By hand, replace `.filebrowser/q2-filebrowser`, `.filebrowser/run`, `.filebrowser/q2app`, `.filebrowser/icon.png` and `.filebrowser/icon-40.png`. Either way `.filebrowser/config.json` (the key, PIN, Read Only and idle time) is kept. Delete `web_key` and `pin` from it for new ones.
+**Library → App Store** shows **Update** when a newer release is out. To update by hand, find the installed folder on the card. Look in `.q2/apps/filebrowser/` first, then `.filebrowser/` if Q2 Pod hasn’t moved the app yet.
 
-To remove it, press **File Browser** twice in **Library → App Store**, or delete `.filebrowser`.
+Copy the contents of the ZIP’s `.filebrowser/` folder into that installed folder. Keep `config.json` there to retain the key, PIN, Read Only setting and idle time. Delete `web_key` and `pin` from it for new ones.
+
+To remove the app and its settings, press **File Browser** twice in **Library → App Store** or delete the installed folder.
 
 ## Build
 
